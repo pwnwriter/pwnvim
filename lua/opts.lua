@@ -29,6 +29,17 @@ opts.initial = function()
   g.loaded_python3_provider = 0
   g.loaded_perl_provider = 0
   g.loaded_ruby_provider = 0
+  g.clipboard = {
+    name = 'OSC 52',
+    copy = {
+      ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+      ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+    },
+    paste = {
+      ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+      ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+    },
+  }
 end
 
 opts.final = function()
